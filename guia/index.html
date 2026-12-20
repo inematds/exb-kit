@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que você constrói com IA — as soluções que o INEMA já roda, com guia e kit</title>
+<meta name="description" content="Monte com IA o assistente, o atendimento, a fábrica de conteúdo ou o vigia de rotinas que o INEMA já roda todo dia. Cada solução tem guia e kit aberto, e a meta de 2027.">
+<meta property="og:title" content="O que você constrói com IA: soluções que já rodam, com guia e kit aberto">
+<meta property="og:description" content="Monte o que o INEMA já roda todo dia e veja para onde cada solução vai em 2027. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/exb-kit/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/exb-kit/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/exb-kit/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/exb-kit/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.cz{min-height:200px;display:flex;flex-direction:column;gap:8px;justify-content:center;font-size:.9rem}
+.cz p{margin:0}
+.cz .rod{font:600 .8rem Sora,sans-serif;color:var(--mut);text-align:center}
+.s1 .bal{max-width:85%;padding:8px 12px;border-radius:14px;border:1px solid var(--line)}
+.s1 .eu{align-self:flex-end;background:var(--card)}
+.s1 .ia{align-self:flex-start;background:var(--bg)}
+.s1 .mini{display:flex;gap:6px;justify-content:center}
+.s1 .mini span{padding:5px 10px;border-radius:8px;background:var(--card);border:1px solid var(--amb);font:600 .8rem Sora,sans-serif}
+.s2 .onda{display:flex;gap:4px;align-items:center;justify-content:center;height:46px}
+.s2 .onda i{display:block;width:6px;border-radius:3px;background:var(--amb)}
+.s2 .onda i:nth-child(odd){height:18px}.s2 .onda i:nth-child(even){height:34px}.s2 .onda i:nth-child(3n){height:44px}
+.s2 .lin{padding:6px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.s2 .lin b{font:600 .75rem Sora,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-right:8px}
+.s2 .lin em{font-style:normal;font-weight:700;margin-left:6px}
+.s2 .rel{padding:8px;border:1px dashed var(--amb);border-radius:10px;text-align:center;font:600 .82rem Sora,sans-serif}
+.s3 .linha{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.s3 .linha span{padding:7px 9px;border-radius:999px;border:1px dashed var(--dash);font:600 .78rem Sora,sans-serif}
+.s3 .linha span.on{border-style:solid;border-color:var(--amb)}
+.s3 .tela16{align-self:center;width:60%;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:1.6rem;color:var(--amb)}
+.s4 .pag{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;display:flex;flex-direction:column;gap:6px}
+.s4 .lixo{font-size:.8rem;color:var(--mut);padding:4px 8px;border:1px dashed var(--line);border-radius:6px}
+.s4 .lixo.on{text-decoration:line-through}
+.s4 .corpo{display:flex;flex-direction:column;gap:5px;padding:6px 8px}
+.s4 .corpo b{font:600 .85rem Sora,sans-serif}
+.s4 .corpo i{display:block;height:6px;border-radius:3px;background:var(--line)}.s4 .corpo i.c{width:60%}
+.s4 .saida{padding:8px;border-radius:10px;border:1px solid var(--amb);text-align:center;font:600 .82rem Sora,sans-serif}
+.s5 .perg{font-style:italic;text-align:center}
+.s5 .estante{display:flex;gap:6px;justify-content:center;align-items:flex-end}
+.s5 .estante span{width:46px;height:64px;border-radius:4px;border:1px solid var(--line);background:var(--card);display:grid;place-items:end center;padding-bottom:6px;font:600 .66rem Sora,sans-serif;color:var(--mut)}
+.s5 .estante .ach{border-color:var(--amb);height:72px}
+.s5 .estante .rev{text-decoration:line-through;width:62px}
+.s5 .cita{padding:8px;border-radius:10px;background:var(--card);border:1px solid var(--amb);text-align:center;font:600 .84rem Sora,sans-serif}
+.s6 .hora{font:600 .85rem Sora,sans-serif}.s6 .hora b{font-size:1.2rem;margin-right:8px}
+.s6 .rot{display:flex;gap:6px;flex-wrap:wrap}
+.s6 .rot span{padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:.8rem}
+.s6 .rot .x{border-color:var(--amb);font-weight:700}
+.s6 .pauta{padding:8px 10px;border-left:3px solid var(--amb);background:var(--card)}
+.s6 .voce{font:600 .82rem Sora,sans-serif;text-align:right}
+.s7 .app7{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.s7 .app7 span{padding:16px 8px;border-radius:8px;text-align:center;font:600 .8rem Sora,sans-serif;border:1px solid var(--line)}
+.s7 .fixo{grid-column:1/3;background:var(--bg2)}
+.s7 .mod.b.on{border-color:var(--amb);border-width:2px}
+.s8{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center}
+.s8 .mot{flex:1 1 38%;padding:14px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:center;display:flex;flex-direction:column;gap:4px}
+.s8 .mot b{font:700 .9rem Sora,sans-serif}.s8 .mot span{font-size:.78rem;color:var(--mut)}
+.s8 .mot.ok{border:2px solid var(--amb)}
+.s8 .seta{flex:1 1 100%;text-align:center;font:600 .82rem Sora,sans-serif;order:0}
+.s8 .rod{flex:1 1 100%}
+.s9 .acao{padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-align:center}
+.s9 .cinco{display:flex;gap:8px;justify-content:center}
+.s9 .cinco i{width:18px;height:18px;border-radius:50%;border:2px solid var(--amb)}
+.s9 .vered{display:flex;gap:6px;justify-content:center}
+.s9 .vered span{padding:6px 10px;border-radius:8px;border:1px solid var(--line);font:700 .78rem Sora,sans-serif;color:var(--mut)}
+.s9 .vered .para{border:2px solid var(--amb);color:var(--txt)}
+.s10 .et{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.s10 .et b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--amb);font:700 .8rem Sora,sans-serif}
+.s10 .et.on b{background:var(--fill);color:var(--tinta)}
+.pecas4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.p4{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px}
+.p4 h4{margin:4px 0 8px;font:800 1.1rem Sora,sans-serif}
+.p4 p{margin:0;font-size:.95rem}
+.p4 .p4q{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.p4.novo{border-style:dashed}
+.p4 .selo{font:600 .7rem Sora,sans-serif;padding:.2em .5em;border-radius:6px;border:1px solid var(--amb);vertical-align:middle}
+.escada{list-style:none;margin:20px 0 10px;padding:0;display:flex;flex-direction:column-reverse;gap:6px}
+.escada li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.escada li:nth-child(2){margin-left:6%}.escada li:nth-child(3){margin-left:12%}.escada li:nth-child(4){margin-left:18%}.escada li:nth-child(5){margin-left:24%}.escada li:nth-child(6){margin-left:30%}
+.escada b{font:800 1.1rem Sora,sans-serif;color:var(--amb)}
+.escada .st{font:600 .75rem Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.3em .6em;border-radius:6px;border:1px solid var(--line)}
+.escada .st.ok::before{content:"✓ "}.escada .st.op::before{content:"● "}.escada .st.pq::before{content:"○ "}
+.escada .st.pq{border-style:dashed}
+.ciclo6{display:flex;flex-wrap:wrap;gap:6px 4px;margin:18px 0}
+.ciclo6 span{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:600 .82rem Sora,sans-serif}
+.ciclo6 span:not(:last-child)::after{content:" →";color:var(--mut)}
+.ciclo6 .q{border-color:var(--amb)}
+.traj{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
+.traj div{border-top:3px solid var(--amb);padding:10px 4px 0;display:flex;flex-direction:column;gap:3px}
+.traj .meta{border-top-style:dashed}
+.traj b{font:800 1.3rem Sora,sans-serif}
+.traj span{font:600 .9rem Sora,sans-serif}
+.traj i{font-style:normal;font-size:.88rem;color:var(--mut)}
+@media (max-width:860px){.pecas4{grid-template-columns:1fr 1fr}.traj{grid-template-columns:1fr 1fr}.escada li{margin-left:0!important;grid-template-columns:52px minmax(0,1fr)}.escada .st{grid-column:2;justify-self:start}}
+@media (max-width:480px){.pecas4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧰 O que você constrói</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">Soluções</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">O que você constrói</span> <span class="esp">com IA, do que roda hoje a 2027</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">A IA já trabalha aqui.</span> <span class="l">Você monta a sua.</span> <span class="l"><em>O kit mostra como.</em></span></span>
+</h1>
+<p class="lead">Assistente para empresas, atendimento, fábrica de conteúdo, vigia de rotinas, travas para agentes: você pode montar com IA o que nós já usamos aqui, para você ou para vender a um cliente. Cada solução tem um guia e um kit aberto, e a meta dela para 2027.</p>
+</div>
+<figure class="f2"><img alt="Banner O que você constrói: soluções que o INEMA já roda, com guia e kit aberto" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#jeitos">Ver as soluções</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto: cada solução aponta um guia e um kit que você pode seguir hoje.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Para começar, basta uma IA que lê arquivos, como o Claude Code ou o Codex.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Os 17 guias citados nesta página estavam no ar quando conferimos, em 20/12/2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Bancada de trabalho com um notebook aberto e uma caixa de kit com peças organizadas" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer construir com IA algo que funcione de verdade, para você ou para vender a um cliente.</strong> Esta página junta o que o INEMA já roda no próprio dia a dia, em quatro partes:</p>
+<ul class="tres-j">
+<li>as soluções: o que dá para montar hoje, para quem, e o kit de cada uma;</li>
+<li>as quatro peças que acompanham cada solução: a trilha, o manual, o kit e o plano de negócio;</li>
+<li>a escada de autonomia: em que degrau você está e o que dá para construir nele;</li>
+<li>a meta de 2027: sistemas que testam uma mudança e só ficam com ela se melhorar.</li>
+</ul>
+<p class="mut">Os kits são de projetos diferentes. Alguns rodam de verdade; outros ainda são simulação ou têm uma parte pendente, e a página diz quais.</p>
+<h2 style="margin-top:44px">O que é um kit</h2>
+<p class="sub">Um kit é uma pasta pública no GitHub (o site onde se guardam projetos de software) com o código, os arquivos e as instruções de um projeto. Você não precisa ler o código: pede para a sua IA ler o kit e montar com você, passo a passo, sempre com o seu sim.</p>
+
+<p class="analogia"><b>Como no dia a dia:</b> o móvel que chega desmontado. A caixa traz as peças, os parafusos e o manual; quem monta é você, e o manual mostra a ordem.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Profissional autônoma no escritório, com o notebook aberto" class="quem-img" height="507" loading="lazy" src="assets/quem-proprio.jpg" width="760"/>
+<h3>Você quer a IA trabalhando para você</h3>
+<p>Você já conversa com a IA, mas ainda faz à mão o que se repete: responder, pesquisar, conferir. Quer um assistente e uma rotina que rodem sem você ficar olhando.</p>
+<p class="usa">Usa: assistente, pesquisa e vigia de rotinas</p></article>
+<article class="pub"><img alt="Consultor numa mesa de reunião de uma pequena empresa, apresentando no notebook" class="quem-img" height="507" loading="lazy" src="assets/quem-cliente.jpg" width="760"/>
+<h3>Você quer vender soluções de IA</h3>
+<p>Você atende pequenas empresas e quer chegar com algo que já funciona, um preço e um jeito de cuidar depois, sem ficar de plantão para sempre.</p>
+<p class="usa">Usa: consultoria, atendimento e travas de segurança</p></article>
+<article class="pub"><img alt="Criadora de conteúdo no home office, com a edição de vídeo ao fundo" class="quem-img" height="507" loading="lazy" src="assets/quem-conteudo.jpg" width="760"/>
+<h3>Você produz conteúdo e quer escala</h3>
+<p>Você publica em vários canais e o gargalo é o tempo: roteiro, gravação, edição, publicação. Quer uma linha que faça a parte repetida e deixe a decisão com você.</p>
+<p class="usa">Usa: fábrica de conteúdo e monitoramento</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner com seis cartões: assistente, atendimento, fábrica de conteúdo, vigia de rotinas, travas de segurança e consultoria" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Da página à sua solução montada, em 4 passos</h2>
+<p class="sub">Você decide o que construir. A IA lê o kit e faz o trabalho de montagem, sempre pedindo o seu sim.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Você escolhe o que quer construir</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Lê as soluções abaixo e marca a que resolve um problema seu ou de um cliente. Na dúvida, cola o pedido do fim da página e a IA ajuda a escolher.</p></div>
+<p class="porque"><span>Por quê</span> Começar por um problema real evita montar algo bonito que ninguém usa.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>A IA confere o seu degrau</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Faz algumas perguntas simples sobre o que você já faz com IA e diz em que degrau da escada de autonomia (AL1 a AL6) você está.</p></div>
+<p class="porque"><span>Por quê</span> Cada solução pede um degrau. Quem ainda não delega uma tarefa à IA começa pela mais simples.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Você abre as quatro peças da solução</h3></header>
+<div class="quem"><span class="tag">Você</span><p>No guia da solução escolhida, você vê para onde ela vai, como se faz, com o que se faz e, quando já existe, como ganhar com ela.</p></div>
+<p class="porque"><span>Por quê</span> A ideia sozinha não basta. As quatro peças dizem o caminho, o manual, o material e o valor.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>A IA monta com o kit, e você aprova</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Lê o kit, explica o que vai fazer e monta no seu computador, um passo por vez.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Diz sim ou não a cada passo e confere o resultado antes de usar com um cliente.</p></div>
+<p class="porque"><span>Por quê</span> Quem responde pelo que sai é você. A IA trabalha; a decisão fica com você.</p>
+</article>
+</div>
+<h3 style="margin-top:40px">As quatro peças de cada solução</h3>
+<div class="pecas4">
+<div class="p4"><p class="p4q">Para onde vai?</p><h4>Roadmap</h4><p>A trilha: de onde você parte e aonde chega.</p></div>
+<div class="p4"><p class="p4q">Como fazer?</p><h4>Playbook</h4><p>O manual da pasta vazia até o sistema funcionando.</p></div>
+<div class="p4"><p class="p4q">Com o que fazer?</p><h4>Kit</h4><p>O código e os arquivos prontos para usar.</p></div>
+<div class="p4 novo"><p class="p4q">Como ganhar com isso?</p><h4>Business Case <span class="selo">novo</span></h4><p>Problema, cliente, prazo, custo, forma de cobrança, receita recorrente, riscos e limites. Peça nova de 2027: ainda está chegando aos kits.</p></div>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 10 soluções</p>
+<h2>Dez soluções que você monta hoje, e o que elas viram em 2027</h2>
+<p class="sub">Em cada uma: o que o kit faz hoje, a meta para 2027 e o guia para começar. As animações são exemplos inventados do que cada kit faz.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Assistente</span><button data-btn="" type="button">Pausar</button></div><div class="cz s1"><p class="bal eu" data-at="0">Abra a planilha de clientes e marque quem pagou.</p><p class="bal ia" data-at="1">Achei a planilha. Vou marcar 3 linhas.</p><div class="mini" data-at="2"><span>Ana ✓</span><span>Bruno ✓</span><span>Carla ✓</span></div><p class="rod" data-at="3">Ele mostra o que mudou na tela.</p></div></div>
+<div class="jl-txt">
+<p class="num">Solução 1</p>
+<h3>Assistente virtual</h3>
+<p class="bom">Hoje: um assistente que mexe nos seus apps por voz ou texto, e um agente pequeno que você entende por dentro.</p>
+<p>O Hover acha o botão, confere a ação e mostra o que mudou. O Agente por peças é um curso com kit: cada parte do agente é um arquivo que você lê. Meta 2027: um funcionário digital especializado.</p>
+<p class="analogia">Como no dia a dia: o estagiário que você treina uma tarefa por vez, até ele fazer sozinho.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/hover/guia/" target="_blank" rel="noopener">Hover</a></li><li><a href="https://inematds.github.io/agente-por-pecas-kit/guia/" target="_blank" rel="noopener">Agente por peças</a></li><li>Para: escritórios, pequenas empresas, uso próprio</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Bancada de voz</span><button data-btn="" type="button">Pausar</button></div><div class="cz s2"><div class="onda" data-at="0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="lin" data-at="1"><b>Esperado</b> "Seu horário é às 15h."</p><p class="lin" data-at="2"><b>Ouvido</b> "Seu horário é às 16h." <em>✕</em></p><p class="rel" data-at="3">Relatório: 1 falha, com o áudio e o motivo</p></div></div>
+<div class="jl-txt">
+<p class="num">Solução 2</p>
+<h3>Automação de atendimento</h3>
+<p class="bom">Hoje: uma bancada que testa o seu bot de voz a cada mudança.</p>
+<p>O kit fala o roteiro, ouve a resposta do seu agente e compara com a esperada, com o motivo de cada falha. Ele testa o bot; o bot é você quem monta. Meta 2027: um departamento de atendimento inteligente.</p>
+<p class="analogia">Como no dia a dia: o cliente oculto que liga para a loja e anota tudo o que o atendente disse.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/teste-voz-sozinho/guia/" target="_blank" rel="noopener">Teste de voz sozinho</a></li><li>Para: lojas, clínicas, prestadores de serviço</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Linha de vídeo</span><button data-btn="" type="button">Pausar</button></div><div class="cz s3"><div class="linha"><span data-at="0">Roteiro</span><span data-at="1">Avatar</span><span data-at="2">Narração</span><span data-at="3">Edição</span><span data-at="4">Publicação</span></div><div class="tela16" data-at="4"><b>▶</b></div></div></div>
+<div class="jl-txt">
+<p class="num">Solução 3</p>
+<h3>Produção automatizada de conteúdo</h3>
+<p class="bom">Hoje: roteiro, avatar, narração, edição e publicação numa linha só.</p>
+<p>O Explicavideos é o processo de vídeo com avatar do INEMA; roda no ambiente do INEMA e precisa de ajuste para outra máquina. O kit do alerta do tempo faz um vídeo curto com mapa, narração e a fonte na tela. Meta 2027: uma agência quase toda automatizada.</p>
+<p class="analogia">Como no dia a dia: a cozinha de restaurante, onde cada estação faz uma parte e o prato sai pronto no fim.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/explicavideos/guia/" target="_blank" rel="noopener">Explicavideos</a></li><li><a href="https://inematds.github.io/eventosextremospub/guia/" target="_blank" rel="noopener">Vídeo a partir de alerta do tempo</a></li><li>Para: criadores, marcas, mídia local</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Página limpa</span><button data-btn="" type="button">Pausar</button></div><div class="cz s4"><div class="pag"><p class="lixo" data-at="0">Menu · Entrar · Carrinho</p><p class="lixo" data-at="1">Aceita cookies?</p><p class="corpo" data-at="2"><b>Preços de dezembro</b><i></i><i></i><i class="c"></i></p></div><p class="saida" data-at="3">Só o texto principal, pronto para a sua IA ler</p></div></div>
+<div class="jl-txt">
+<p class="num">Solução 4</p>
+<h3>Monitoramento de concorrentes</h3>
+<p class="bom">Hoje: tirar o texto principal de páginas públicas para a sua IA ler.</p>
+<p>O Página limpa separa o conteúdo dos menus e avisos e entrega o texto com títulos e links. É o primeiro passo do monitoramento: a IA lê a página do concorrente sem o lixo em volta. Meta 2027: inteligência estratégica.</p>
+<p class="analogia">Como no dia a dia: recortar do jornal só a notícia, sem os anúncios da página.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/pagina-limpa/guia/" target="_blank" rel="noopener">Página limpa</a></li><li>Para: comércio, marketing, consultores</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Consulta à norma</span><button data-btn="" type="button">Pausar</button></div><div class="cz s5"><p class="perg" data-at="0">"Esse produto paga o Imposto Seletivo?"</p><div class="estante" data-at="1"><span>lei</span><span>lei</span><span class="ach">lei</span><span class="rev">revogado</span></div><p class="cita" data-at="2">Resposta com a norma e o artigo</p><p class="rod" data-at="3">O texto revogado aparece marcado.</p></div></div>
+<div class="jl-txt">
+<p class="num">Solução 5</p>
+<h3>Relatórios e pesquisa automáticos</h3>
+<p class="bom">Hoje: uma IA que consulta a fonte oficial e cita o artigo certo.</p>
+<p>O Acervo da Reforma traz o texto oficial da Reforma Tributária do consumo, limpo e dividido, e um programa revisita a fonte todo dia. Meta 2027: análise contínua de oportunidades.</p>
+<p class="analogia">Como no dia a dia: o colega que, antes de responder, abre o código na página certa.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/acervo-reforma/guia/" target="_blank" rel="noopener">Acervo da Reforma Tributária</a></li><li>Para: contadores, advogados, escritórios</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Ronda da madrugada</span><button data-btn="" type="button">Pausar</button></div><div class="cz s6"><p class="hora" data-at="0"><b>03:00</b> ronda começa</p><div class="rot" data-at="1"><span>backup ✓</span><span>relatório ✓</span><span class="x">envio ✕</span></div><p class="pauta" data-at="2">Pauta da semana: 1 melhoria proposta</p><p class="voce" data-at="3">Você decide se faz</p></div></div>
+<div class="jl-txt">
+<p class="num">Solução 6</p>
+<h3>Rotinas que se vigiam</h3>
+<p class="bom">Hoje: uma ronda toda madrugada e uma pauta semanal de melhorias.</p>
+<p>O Zelador confere o que falhou nas suas automações e junta, toda semana, o que vale melhorar. Ele diagnostica e propõe; quem decide e conserta é você, com a sua IA. Meta 2027: antecipar falhas e acabar com as que voltam.</p>
+<p class="analogia">Como no dia a dia: o zelador do prédio que passa de madrugada, anota a lâmpada queimada e deixa o bilhete para o síndico.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">Zelador</a></li><li>Para: quem já deixa robôs e agentes trabalhando</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Peça trocável</span><button data-btn="" type="button">Pausar</button></div><div class="cz s7"><div class="app7"><span class="fixo" data-at="0">tarefas</span><span class="mod a" data-at="1">relatório em linha</span><span class="mod b" data-at="2">relatório em quadro</span></div><p class="rod" data-at="3">Troca uma peça; o resto continua igual.</p></div></div>
+<div class="jl-txt">
+<p class="num">Solução 7</p>
+<h3>Desenvolvimento de aplicações</h3>
+<p class="bom">Hoje: apps montados em peças trocáveis e rotinas da IA salvas para reusar.</p>
+<p>O Refaz por módulos compara projetos peça por peça e mostra como trocar uma parte sem mexer no resto. O Fluxo salvo acha o que se repete nas suas sessões com agentes e propõe uma instrução pronta. Meta 2027: apps que se mantêm com pouca intervenção.</p>
+<p class="analogia">Como no dia a dia: a tomada padrão. Você troca o aparelho sem refazer a instalação da casa.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/refaz-por-modulos/guia/" target="_blank" rel="noopener">Refaz por módulos</a></li><li><a href="https://inematds.github.io/fluxo-salvo/guia/" target="_blank" rel="noopener">Fluxo salvo</a></li><li>Para: freelancers, software houses</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Troca de motor</span><button data-btn="" type="button">Pausar</button></div><div class="cz s8"><div class="mot" data-at="0"><b>Motor A</b><span>cota esgotada</span></div><p class="seta" data-at="1">→ alternativa declarada</p><div class="mot ok" data-at="2"><b>Motor B</b><span>atende a etapa</span></div><p class="rod" data-at="3">A etapa segue, sem consultar uma IA para decidir.</p></div></div>
+<div class="jl-txt">
+<p class="num">Solução 8</p>
+<h3>Automação que não para</h3>
+<p class="bom">Hoje: escolher o motor de IA de cada etapa e uma alternativa para quando a cota acaba.</p>
+<p>No EngineBridge você declara os motores e a alternativa permitida; o programa escolhe por regra. Hoje é um núcleo que roda no seu computador: a ligação com os sistemas reais ainda está pendente. Meta 2027: otimizar custo e qualidade sozinho.</p>
+<p class="analogia">Como no dia a dia: o gerador do hospital, que entra quando a energia cai, pela regra combinada antes.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">EngineBridge</a></li><li>Para: quem roda bots e rotinas com Claude e Codex</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Portão</span><button data-btn="" type="button">Pausar</button></div><div class="cz s9"><p class="acao" data-at="0">O agente vai clicar em "Pagar R$ 900"</p><div class="cinco" data-at="1"><i></i><i></i><i></i><i></i><i></i></div><div class="vered"><span>SEGUE</span><span>PERGUNTA</span><span class="para" data-at="2">PARA</span></div><p class="rod" data-at="3">Você vê o motivo e decide.</p></div></div>
+<div class="jl-txt">
+<p class="num">Solução 9</p>
+<h3>Agentes com trava de segurança</h3>
+<p class="bom">Hoje: travas entre o agente e a ação; o que sai, quem aprova é você.</p>
+<p>O Portão das 5 perguntas responde SEGUE, PERGUNTA ou PARA antes da próxima ação do agente. O Freio do agente põe uma pausa antes do próximo clique. O Controle AL6 é uma simulação das travas de uma IA que tenta se melhorar. Meta 2027: operações autônomas com limites claros.</p>
+<p class="analogia">Como no dia a dia: o cartão com limite. Compra pequena passa; compra grande pede a sua senha.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/portao-5-perguntas/guia/" target="_blank" rel="noopener">Portão das 5 perguntas</a></li><li><a href="https://inematds.github.io/freio-do-agente/guia/" target="_blank" rel="noopener">Freio do agente</a></li><li><a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">Controle AL6</a></li><li>Para: empresas que vão delegar de verdade</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Contrato de evolução</span><button data-btn="" type="button">Pausar</button></div><div class="cz s10"><p class="et" data-at="0"><b>1</b> Diagnóstico pago</p><p class="et" data-at="1"><b>2</b> Plano em até 1 hora</p><p class="et" data-at="2"><b>3</b> Equipe do cliente treinada</p><p class="et" data-at="3"><b>4</b> Acompanhamento todo mês</p></div></div>
+<div class="jl-txt">
+<p class="num">Solução 10</p>
+<h3>Consultoria e treinamento em IA</h3>
+<p class="bom">Hoje: vender o diagnóstico, entregar o plano em até 1 hora e ensinar a equipe do cliente.</p>
+<p>O Consultoria evolução dá o roteiro, os formulários e as frases prontas para atender empresas sem virar quem conserta tudo. A agência de tráfego mostra um negócio com trava de dinheiro, e hoje roda só em simulação. Meta 2027: acompanhamento contínuo e formação de gestores de agentes.</p>
+<p class="analogia">Como no dia a dia: o personal trainer, que monta o plano e ensina o aluno a treinar sozinho.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/consultoria-evolucao/guia/" target="_blank" rel="noopener">Consultoria evolução</a></li><li><a href="https://inematds.github.io/agencia-japa/guia/" target="_blank" rel="noopener">Agência de tráfego com travas</a></li><li>Para: quem quer viver de atender empresas</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Solução</th><th>Meta 2027</th><th>Situação do kit</th></tr></thead>
+<tbody>
+<tr><th>Assistente virtual</th><td>funcionário digital especializado</td><td>roda</td></tr>
+<tr><th>Atendimento</th><td>departamento de atendimento inteligente</td><td>roda (modo simulado e real)</td></tr>
+<tr><th>Conteúdo</th><td>agência quase toda automatizada</td><td>roda no ambiente INEMA; ajustar para a sua máquina</td></tr>
+<tr><th>Monitoramento</th><td>inteligência estratégica</td><td>roda</td></tr>
+<tr><th>Pesquisa</th><td>análise contínua de oportunidades</td><td>roda</td></tr>
+<tr><th>Rotinas que se vigiam</th><td>antecipar falhas</td><td>roda; diagnostica e propõe</td></tr>
+<tr><th>Aplicações</th><td>manutenção com pouca intervenção</td><td>roda</td></tr>
+<tr><th>Automação que não para</th><td>otimizar custo e qualidade sozinho</td><td>núcleo local; integração pendente</td></tr>
+<tr><th>Travas de segurança</th><td>operações autônomas com limites</td><td>roda; Controle AL6 é simulação</td></tr>
+<tr><th>Consultoria</th><td>acompanhamento contínuo</td><td>roda; agência só em simulação</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Três perguntas antes de escolher</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Em que degrau eu estou, e o que dá para construir nele?</h3>
+<p class="sub">A escada de autonomia vai de AL1 a AL6 (AL quer dizer nível de autonomia) e mostra quanto do trabalho você entrega para a IA. Ao lado de cada degrau, onde o INEMA está hoje.</p>
+<ol class="escada">
+<li><b>AL1</b><span class="d">Conhecer: entender o que a IA faz.</span><span class="st ok">Consolidado</span></li>
+<li><b>AL2</b><span class="d">Utilizar: conversar e produzir com IA.</span><span class="st ok">Consolidado</span></li>
+<li><b>AL3</b><span class="d">Construir: montar sites, apps e agentes.</span><span class="st ok">Consolidado</span></li>
+<li><b>AL4</b><span class="d">Delegar: a IA executa e você valida.</span><span class="st op">Em operação</span></li>
+<li><b>AL5</b><span class="d">Autonomia: roda sozinho, todo dia.</span><span class="st op">Em expansão</span></li>
+<li><b>AL6</b><span class="d">Autoaperfeiçoar: testa, compara e melhora.</span><span class="st pq">Pesquisa</span></li>
+</ol>
+<p class="medido">Para descobrir o seu degrau com perguntas, use a <a href="https://inematds.github.io/visao-al6/guia/" target="_blank" rel="noopener">Visão AL6</a>.</p>
+<p class="analogia"><b>Como no dia a dia:</b> a carteira de motorista. Primeiro você dirige com o instrutor ao lado; só depois pega a estrada sozinho.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>O que muda em 2027?</h3>
+<p class="sub">A meta é o sistema que aprende: você define o objetivo e os limites; ele experimenta e só fica com a mudança que mostrar ganho. Se piorar, volta atrás e registra. É meta, não resultado.</p>
+<div class="ciclo6">
+<span>Objetivo definido por você</span><span>Execução</span><span>Monitoramento</span><span>Avaliação</span><span>Melhoria encontrada</span><span>Teste controlado</span><span class="q">Melhorou?</span>
+</div>
+<div class="duas">
+<div class="bloco">
+<h3>Se melhorou</h3>
+<p>Fica com a mudança e guarda o que aprendeu.</p>
+</div>
+<div class="bloco">
+<h3>Se não melhorou</h3>
+<p>Volta à versão anterior e registra o motivo.</p>
+</div>
+</div>
+<h3 style="margin-top:28px">Tendências de 2027 que já testamos aqui</h3>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Tendência para 2027</th><th>O que já roda no INEMA</th></tr></thead>
+<tbody>
+<tr><th>Funcionários digitais</th><td>agentes com responsabilidades específicas</td></tr>
+<tr><th>Agentes em operação permanente</th><td>rotinas que retomam de onde pararam</td></tr>
+<tr><th>Equipes de agentes</th><td>vários agentes trabalhando ao mesmo tempo</td></tr>
+<tr><th>Vídeo em escala feito por uma pessoa</th><td>linhas automatizadas de vídeo</td></tr>
+<tr><th>Assistentes ligados às ferramentas</th><td>assistentes que abrem e mexem em programas</td></tr>
+<tr><th>Software feito por IA</th><td>projetos experimentais com guia público</td></tr>
+<tr><th>Sistemas que aprendem com erros</th><td>registro de falhas, diagnóstico e proposta de correção</td></tr>
+<tr><th>Independência de fornecedor</th><td>vários modelos e máquinas próprias</td></tr>
+</tbody>
+</table>
+</div>
+<div class="traj">
+<div><b>2024</b><span>Utilizar</span><i>conversar e produzir com IA</i></div>
+<div><b>2025</b><span>Construir</span><i>aplicações e automações</i></div>
+<div><b>2026</b><span>Delegar</span><i>agentes e sistemas que rodam sozinhos</i></div>
+<div class="meta"><b>2027</b><span>Evoluir</span><i>meta: sistemas que se melhoram</i></div>
+<div class="meta"><b>2028</b><span>Inovar</span><i>meta: inovação contínua</i></div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o restaurante que testa um prato novo numa mesa antes de pôr no cardápio. Se os clientes não gostam, o prato antigo volta.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>Isso já funciona de verdade?</h3>
+<p class="sub">Os kits rodam; os números de uso real ainda não foram medidos. Por isso começamos por três pilotos e só depois ampliamos para os outros projetos.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Os três pilotos</h3>
+<ul class="lista sim">
+<li><div><strong>Produção de vídeo</strong><span>quanto tempo humano e quanto custa cada vídeo aprovado, e se alguém de fora monta a sua linha só com o kit.</span></div></li>
+<li><div><strong>Zelador</strong><span>quantas falhas ele ajudou a resolver, quantas voltaram e em quanto tempo você instala o seu.</span></div></li>
+<li><div><strong>EngineBridge</strong><span>se a troca de motor mantém o trabalho andando em uso real, e a que custo.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vamos medir em 2027</h3>
+<ul class="lista">
+<li><div><strong>Produtividade</strong><span>horas humanas economizadas.</span></div></li>
+<li><div><strong>Eficiência</strong><span>custo por tarefa concluída.</span></div></li>
+<li><div><strong>Autonomia</strong><span>meta: mais de 90% das tarefas sem intervenção.</span></div></li>
+<li><div><strong>Confiabilidade e aprendizado</strong><span>taxa de sucesso, recuperação de falhas e erros que voltam.</span></div></li>
+<li><div><strong>Valor</strong><span>tempo para implantar num cliente e retorno comprovado.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> a receita testada na cozinha de casa. Funciona; antes de abrir o restaurante, você mede quanto custa cada prato.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de começar</p>
+<h2>O que você precisa ter, e o que esta página não promete</h2>
+<p class="sub"><strong>Custo: R$ 0 para os guias e os kits</strong> (conferido em 20/12/2026). A IA trabalha pela assinatura que você já tem. Algumas soluções usam serviços de terceiros, como o HeyGen no vídeo com avatar; o guia de cada uma diz quais.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Uma IA que lê arquivos.</strong><span>O Claude Code ou o Codex: IAs que abrem pastas e rodam programas no seu computador, sempre pedindo licença.</span></div></li>
+<li><div><strong>Um computador.</strong><span>Cada kit diz no próprio guia o que precisa: a maioria pede só Python, a linguagem em que foi escrito; alguns pedem Linux.</span></div></li>
+<li><div><strong>Um problema real para resolver.</strong><span>Seu ou de um cliente. É ele que diz por qual solução começar.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Esta página não promete</h3>
+<ul class="lista">
+<li><div><strong>Números de uso real.</strong><span>Ainda estão em medição; os pilotos começam em janeiro de 2027.</span></div></li>
+<li><div><strong>Que todo kit roda pronto em produção.</strong><span>Alguns são simulação ou têm parte pendente; a tabela das soluções diz quais.</span></div></li>
+<li><div><strong>Que 2027 está garantido.</strong><span>As colunas de 2027 são metas e intenções.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra o Claude Code ou o Codex numa pasta sua.</p></li>
+<li><p>Cole o pedido e responda às perguntas que a IA fizer sobre o que você quer construir.</p></li>
+<li><p>Leia a indicação: o seu degrau, a solução para começar e o guia dela. Diga sim só se quiser seguir para o primeiro passo.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/exb-kit (o README, o CATALOGO.md e o VISAO-DO-SISTEMA-CONSOLIDADO.md). Depois me faça até 5 perguntas simples, uma por vez: o que eu quero construir, para quem (para mim, para a minha empresa ou para um cliente), o que eu já faço com IA hoje e que computador eu tenho. Com as respostas, me diga em que degrau da escada AL1 a AL6 eu estou e qual das 10 soluções do catálogo eu devo montar primeiro, com o link do guia e do kit dela. Diga também o que esse kit faz hoje, o que ele ainda não faz (simulação, parte pendente) e o que eu preciso ter. Não instale nem mude nada no meu computador antes do meu sim. Se eu disser sim, leia o README do kit escolhido e me guie no primeiro passo, um de cada vez.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia esta página e abra o guia da solução que chamou a sua atenção. Cada guia explica sem instalar nada.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: este kit é uma base de conhecimento, e cada solução tem o próprio repositório. O deste kit é <a href="https://github.com/inematds/exb-kit" target="_blank" rel="noopener">github.com/inematds/exb-kit</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">O catálogo com os links de cada kit está no <a href="https://github.com/inematds/exb-kit/blob/main/CATALOGO.md" target="_blank" rel="noopener">CATALOGO.md</a> e os detalhes no <a href="https://github.com/inematds/exb-kit/blob/main/README.md" target="_blank" rel="noopener">README</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>O que conferimos antes de publicar</h2>
+<div class="numeros">
+<div class="numero"><b>17 de 17</b><span>guias citados nesta página respondendo no ar, conferidos em 20/12/2026.</span></div>
+<div class="numero"><b>16</b><span>kits com repositório público no GitHub, um ou mais por solução, conferidos em 20/12/2026.</span></div>
+<div class="numero"><b>3 de 16</b><span>kits que hoje rodam só em simulação ou com a integração real pendente: Controle AL6, Agência de tráfego e EngineBridge.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fontes: a página de cada guia e o README de cada kit, lidos em 20/12/2026. As metas de 2027 vêm dos relatórios INEMA.PRO "Conquistas 2026 / Metas 2027" e "Avaliação da Visão do Sistema".</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso programar?</summary><p>Não. Você escolhe a solução e cola o pedido; a IA lê o kit e monta com você. Alguns kits pedem mais prática que outros, e a IA avisa antes.</p></details>
+<details><summary>Custa alguma coisa?</summary><p>Os guias e os kits são grátis. A IA que monta com você trabalha pela sua assinatura do Claude ou do ChatGPT. Algumas soluções pedem serviços de terceiros, e o guia de cada uma avisa.</p></details>
+<details><summary>Posso vender o que eu montar para um cliente?</summary><p>É para isso que cada solução diz "Para quem" e que o Business Case está chegando. Em 20/12/2026, 11 dos 16 kits usavam a licença MIT, que permite usar e vender mantendo o aviso de autoria; os outros 5 ainda não declaravam licença. Confira no repositório antes de vender.</p></details>
+<details><summary>Onde estão os números de uso?</summary><p>Ainda não foram medidos. Os três pilotos de janeiro de 2027 vão dizer quanto tempo e quanto custa cada solução em uso real. Até lá, esta página não mostra números de vitrine.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Qual destas soluções você montaria primeiro?</h2>
+<p>O kit "O que você constrói" é grátis no inema.club, direto na internet, e cada solução leva ao guia e ao kit dela.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido</a></div>
+<p class="tresv"><a href="https://github.com/inematds/exb-kit/blob/main/CATALOGO.md" target="_blank" rel="noopener">Catálogo</a><a href="https://github.com/inematds/exb-kit/blob/main/VISAO-DO-SISTEMA-CONSOLIDADO.md" target="_blank" rel="noopener">A base completa</a><a href="https://github.com/inematds/exb-kit" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>O que você constrói · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/exb-kit" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='exb-kit-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
