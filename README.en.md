@@ -30,6 +30,25 @@ Read the repository at https://github.com/inematds/exb-kit (the README, CATALOGO
 - **Production readiness across all kits.** Controle AL6 and the ad agency are simulations. The live EngineBridge integration is pending. Explicavideos runs in INEMA’s environment.
 - **Guaranteed outcomes for 2027.** The 2027 goals describe what the project aims to achieve.
 
+## What’s in the kit
+
+This kit helps you choose which AI solution to build first, for yourself or a client, by showing what each one does today and what still needs work. Here’s what you get:
+
+**The main pieces**
+
+- **[Catalog of the 10 solutions (in Portuguese)](CATALOGO.md)**: shows what each solution does today and who it’s for, with links to its guide and kit.
+- **[Limits and goals for each solution (in Portuguese)](CATALOGO.md)**: distinguishes features that are still simulated or unfinished from goals planned for 2027.
+- **[Autonomy ladder, from AL1 to AL6 (in Portuguese)](CATALOGO.md)**: explains all six rungs, from getting started with AI to building systems that test changes and keep what works, with a link to find your rung.
+- **[Guidance for your AI (in Portuguese)](CATALOGO.md)**: suggests which solution your AI should start with and asks it to explain the limits and wait for your approval before installing it.
+
+**What’s included**
+
+- **[License status (in Portuguese)](CATALOGO.md)**: shows which kits still had no license granting permission to use them as of December 20, 2026, so you can check before selling a solution.
+- **[Template for presenting a solution (in Portuguese)](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: lists eight sections for describing a system, from the problem it solves to how you’ll measure results, and explains what to include in the business plan.
+- **[Ideas for services you can offer (in Portuguese)](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: lists 10 AI services and walks through the stages of working with a client, from the initial assessment to follow-up.
+- **[Ten metrics to track (in Portuguese)](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: shows what to track in a system, including hours saved, cost per task, and recurring errors.
+- **[How INEMA works (in Portuguese)](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: brings together INEMA’s 12 work areas, three pilot projects, and 2027 plan, and flags figures that still need to be verified.
+
 ---
 
 ## Technical setup

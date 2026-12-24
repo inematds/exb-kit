@@ -30,6 +30,25 @@ Lee el repositorio https://github.com/inematds/exb-kit (el README, el CATALOGO.m
 - **Disponibilidad para producción.** Controle AL6 y la agencia de gestión de tráfico son simulaciones. La integración real de EngineBridge está pendiente. Explicavideos funciona en el entorno de INEMA.
 - **Metas para 2027.** Expresan lo que INEMA se propone alcanzar.
 
+## Qué incluye el kit
+
+Este kit te ayuda a elegir qué solución con IA armar primero, para ti o para un cliente, sabiendo qué hace cada una hoy y qué le falta. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Catálogo de las 10 soluciones (en portugués)](CATALOGO.md)**: muestra qué hace hoy cada solución, a quién le sirve y dónde encontrar su guía y su kit.
+- **[Límites y metas de cada solución (en portugués)](CATALOGO.md)**: distingue lo que todavía es una simulación o está pendiente de lo que por ahora es una meta para 2027.
+- **[Escalera de autonomía, del AL1 al AL6 (en portugués)](CATALOGO.md)**: explica los seis escalones, desde familiarizarte con la IA hasta contar con sistemas que prueban cambios y mejoran, e incluye un enlace para descubrir en qué escalón estás.
+- **[Instrucción para tu IA (en portugués)](CATALOGO.md)**: orienta a tu IA sobre qué solución elegir para empezar y le pide que explique sus límites y espere tu aprobación antes de instalarla.
+
+**Qué más incluye**
+
+- **[Estado de las licencias (en portugués)](CATALOGO.md)**: indica qué kits todavía no tenían licencia de uso al 20 de diciembre de 2026, para que puedas verificarlo antes de vender la solución.
+- **[Modelo para presentar una solución (en portugués)](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: enumera ocho secciones para describir un sistema, desde el problema hasta los indicadores, y explica qué incluir en el plan de negocio.
+- **[Ideas de servicios que puedes ofrecer (en portugués)](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: reúne diez servicios con IA y las etapas del trabajo con el cliente, desde el diagnóstico hasta el seguimiento.
+- **[Diez indicadores para medir resultados (en portugués)](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: muestra qué medir en un sistema, como las horas que ahorras, el costo por tarea y los errores que se repiten.
+- **[Base de trabajo del INEMA (en portugués)](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: reúne las doce áreas, los tres proyectos piloto y el plan para 2027, e indica qué cifras todavía están por verificar.
+
 ---
 
 ## Instalación técnica

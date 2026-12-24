@@ -30,6 +30,25 @@ Leia o repositório https://github.com/inematds/exb-kit (o README, o CATALOGO.md
 - **Que todo kit roda pronto em produção:** Controle AL6 e a agência de tráfego são simulação; a integração real do EngineBridge está pendente; o Explicavideos roda no ambiente INEMA.
 - **Que 2027 está garantido:** as metas de 2027 são intenções, não resultados.
 
+## O que vem no kit
+
+Este kit serve para você escolher qual solução com IA montar primeiro, para você ou para um cliente, sabendo o que cada uma faz hoje e o que ainda falta. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Catálogo das 10 soluções](CATALOGO.md)**: mostra o que cada solução faz hoje e para quem serve, com os links do guia e do kit de cada uma.
+- **[Limites e metas de cada solução](CATALOGO.md)**: separa o que ainda é simulação ou está pendente do que é só intenção para 2027.
+- **[Escada de autonomia, do AL1 ao AL6](CATALOGO.md)**: explica os seis degraus, de conhecer a IA até sistemas que testam e melhoram, com link para descobrir o seu.
+- **[Orientação para a sua IA](CATALOGO.md)**: sugere à IA por qual solução começar e pede que ela diga os limites e espere o seu sim antes de instalar.
+
+**O que vem junto**
+
+- **[Situação das licenças](CATALOGO.md)**: diz quais kits ainda não tinham licença (a permissão de uso) em 20/12/2026, para você conferir antes de vender.
+- **[Modelo para apresentar uma solução](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: lista 8 blocos para descrever um sistema, da dor aos indicadores, e o que pôr no plano de negócio.
+- **[Ideias de serviços para oferecer](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: reúne 10 serviços com IA e as etapas do trabalho com o cliente, do diagnóstico ao acompanhamento.
+- **[Dez indicadores para medir](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: mostra o que acompanhar em um sistema, como horas economizadas, custo por tarefa e erros que voltam.
+- **[Base de trabalho do INEMA](VISAO-DO-SISTEMA-CONSOLIDADO.md)**: reúne as 12 áreas, os três pilotos e o plano de 2027, e marca quais números ainda não foram conferidos.
+
 ---
 
 ## Instalação técnica
