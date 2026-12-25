@@ -30,6 +30,14 @@ Read the repository at https://github.com/inematds/exb-kit (the README, CATALOGO
 - **Production readiness across all kits.** Controle AL6 and the ad agency are simulations. The live EngineBridge integration is pending. Explicavideos runs in INEMA’s environment.
 - **Guaranteed outcomes for 2027.** The 2027 goals describe what the project aims to achieve.
 
+## How much it costs
+
+The guide and the kits are free: R$ 0 (checked on December 20, 2026). You need to already have a Claude or ChatGPT subscription. This kit doesn't charge for usage, but some solutions need a separate paid service, like HeyGen for avatar videos: check the price on the official site.
+
+- **🧠 AI:** It reads the catalog, asks up to 5 questions, tells you which rung you're on and which solution to start with, and guides you through the first step. It uses your plan's limit.
+- **⚙️ Software, no AI:** This kit has no program to install: it's text and a page. Reading the guide and the catalog in your browser doesn't use any AI.
+- **🔌 External service:** This kit doesn't call any API. The solution you choose may need a third-party service, like HeyGen, paid separately. Its guide tells you.
+
 ## What’s in the kit
 
 This kit helps you choose which AI solution to build first, for yourself or a client, by showing what each one does today and what still needs work. Here’s what you get:

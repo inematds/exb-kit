@@ -30,6 +30,14 @@ Leia o repositório https://github.com/inematds/exb-kit (o README, o CATALOGO.md
 - **Que todo kit roda pronto em produção:** Controle AL6 e a agência de tráfego são simulação; a integração real do EngineBridge está pendente; o Explicavideos roda no ambiente INEMA.
 - **Que 2027 está garantido:** as metas de 2027 são intenções, não resultados.
 
+## Quanto custa
+
+O guia e os kits são gratuitos: R$ 0 (conferido em 20/12/2026). Você precisa já ter a assinatura do Claude ou do ChatGPT. Este kit não cobra por uso, mas algumas soluções pedem serviço pago à parte, como o HeyGen no vídeo com avatar: confira o preço no site oficial.
+
+- **🧠 IA:** Lê o catálogo, faz até 5 perguntas, indica seu degrau e a solução para começar e guia o primeiro passo. Gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Este kit não tem programa para instalar: são textos e uma página. Ler o guia e o catálogo no navegador não gasta IA.
+- **🔌 Serviço externo:** Este kit não chama nenhuma API. A solução escolhida pode pedir serviço de terceiros, como o HeyGen, pago à parte. O guia dela avisa.
+
 ## O que vem no kit
 
 Este kit serve para você escolher qual solução com IA montar primeiro, para você ou para um cliente, sabendo o que cada uma faz hoje e o que ainda falta. Para isso, você recebe:
